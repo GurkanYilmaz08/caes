@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "activation": false,
+ "allowed_project": "none",
+ "withdrawn_sha256": [],
+ "recheck": [],
+ "overlap": [
+  [
+   "caes_research",
+   "caes-research"
+  ],
+  [
+   "caes_verification",
+   "caes-verification"
+  ],
+  [
+   "caes_diagnostics",
+   "caes-diagnostics"
+  ],
+  [
+   "twu/skjold",
+   "pypa/pip-audit"
+  ],
+  [
+   "dequelabs/axe-core",
+   "pa11y/pa11y",
+   "AccessLint/accesslint"
+  ],
+  [
+   "openai/skills",
+   "openai/plugins"
+  ]
+ ],
+ "delivery": [],
+ "opportunities": [],
+ "verified": {
+  "2026-12-13-portable.md": "12f3b41885cdc767c9ef7d59f9c86bf7510ae4ee74eb91de0d200e29ae29fe00"
+ }
+}

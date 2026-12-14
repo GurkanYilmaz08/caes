@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title">
+<title id="title">CAES · an open path with a verified branch</title>
+<rect width="96" height="96" rx="21" fill="#10283c"/>
+<path d="M70 24H37L20 41v14l17 17h33" fill="none" stroke="#e8f5fb" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/>
+<path d="m40 47 10 10 23-24" fill="none" stroke="#46e1b0" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/>
+<circle cx="71" cy="72" r="6" fill="#ffbb52"/>
+</svg>

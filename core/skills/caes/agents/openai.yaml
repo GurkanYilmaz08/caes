@@ -1,0 +1,4 @@
+interface:
+  display_name: "CAES"
+  short_description: "Discover product gaps and test engineering choices"
+  default_prompt: "Use $caes to audit a user journey and propose a test for the most consequential gap."

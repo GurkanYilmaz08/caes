@@ -1,0 +1,45 @@
+{
+  "anchors": [
+    "index"
+  ],
+  "nodes": {
+    "index": {
+      "to": [
+        "a"
+      ],
+      "complete": true
+    },
+    "a": {
+      "to": [
+        "index",
+        "b"
+      ],
+      "complete": true,
+      "end_view": [
+        "b"
+      ]
+    },
+    "b": {
+      "to": [
+        "index",
+        "a"
+      ],
+      "complete": true,
+      "end_view": [
+        "a"
+      ]
+    }
+  },
+  "visits": [
+    [
+      "index",
+      "a",
+      "index"
+    ],
+    [
+      "b",
+      "a",
+      "index"
+    ]
+  ]
+}

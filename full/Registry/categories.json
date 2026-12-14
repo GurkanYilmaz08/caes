@@ -1,0 +1,323 @@
+[
+ {
+  "category": "Reverse Engineering",
+  "terms": [
+   "tersine mühendislik",
+   "reverse engineering"
+  ],
+  "local": "Yetkili yerel dosyada imza ve sürüm bilgisi",
+  "provider": "cli:git",
+  "alternative": "Mimari ve dosya biçimi belgesi",
+  "state": "SCOPE",
+  "public": "file format documentation",
+  "role": "security_quality"
+ },
+ {
+  "category": "Repository Intelligence",
+  "terms": [
+   "depo haritası",
+   "repository map",
+   "repo analizi"
+  ],
+  "local": "Git geçmişi ve rg",
+  "provider": "cli:git",
+  "alternative": "DocAgent, elle bağımlılık haritası",
+  "state": "LOCAL",
+  "public": "repository map",
+  "role": "architecture"
+ },
+ {
+  "category": "Codebase Understanding",
+  "terms": [
+   "kod tabanı",
+   "codebase"
+  ],
+  "local": "rg ile çağrı zinciri",
+  "provider": "cli:rg",
+  "alternative": "Code Context Engine",
+  "state": "LOCAL",
+  "public": "codebase context",
+  "role": "architecture"
+ },
+ {
+  "category": "Software Architecture",
+  "terms": [
+   "mimari",
+   "architecture"
+  ],
+  "local": "Bileşen ve veri sınırı incelemesi",
+  "provider": "role:architecture",
+  "alternative": "Mermaid, karar kaydı",
+  "state": "LOCAL",
+  "public": "software architecture",
+  "role": "architecture"
+ },
+ {
+  "category": "Frontend Design",
+  "terms": [
+   "arayüz tasarımı",
+   "frontend"
+  ],
+  "local": "Frontend App Builder",
+  "provider": "skill:frontend-app-builder",
+  "alternative": "Yerel HTML ve CSS",
+  "state": "LOCAL",
+  "public": "frontend design",
+  "role": "development"
+ },
+ {
+  "category": "UI/UX Intelligence",
+  "terms": [
+   "kullanıcı deneyimi",
+   "ux araştırma",
+   "ui ux"
+  ],
+  "local": "Ölçülebilir sürtünme deneyi",
+  "provider": "role:innovation",
+  "alternative": "Kullanılabilirlik testi",
+  "state": "LOCAL",
+  "public": "usability testing",
+  "role": "innovation"
+ },
+ {
+  "category": "Animation and Motion",
+  "terms": [
+   "animasyon",
+   "kaydırma efekti",
+   "scroll motion"
+  ],
+  "local": "CSS ve SVG ile azaltılmış hareket",
+  "provider": "skill:playwright",
+  "alternative": "Motion, Scroll Craft",
+  "state": "LOCAL",
+  "public": "scroll animation",
+  "role": "innovation"
+ },
+ {
+  "category": "Token Optimization",
+  "terms": [
+   "token tasarrufu",
+   "token tüketimi"
+  ],
+  "local": "Ölçülü bağlam ve o200k_base",
+  "provider": "cli:python",
+  "alternative": "Ponytail sadeleştirme deneyi",
+  "state": "LOCAL",
+  "public": "context compression",
+  "role": "verification"
+ },
+ {
+  "category": "Context Management",
+  "terms": [
+   "bağlam yönetimi",
+   "context management"
+  ],
+  "local": "İlgili bilgi kaydını çağır",
+  "provider": "role:knowledge",
+  "alternative": "DocAgent",
+  "state": "LOCAL",
+  "public": "context management",
+  "role": "knowledge"
+ },
+ {
+  "category": "Browser Automation",
+  "terms": [
+   "tarayıcı otomasyonu",
+   "browser automation"
+  ],
+  "local": "Playwright",
+  "provider": "skill:playwright",
+  "alternative": "Computer Use",
+  "state": "LOCAL",
+  "public": "browser automation",
+  "role": "verification"
+ },
+ {
+  "category": "Systematic Debugging",
+  "terms": [
+   "hata ayıkla",
+   "arıza",
+   "debugging"
+  ],
+  "local": "Salt okunur teşhis",
+  "provider": "skill:caes-diagnostics",
+  "alternative": "İzole regresyon",
+  "state": "LOCAL",
+  "public": "systematic debugging",
+  "role": "diagnostics"
+ },
+ {
+  "category": "Automated Testing",
+  "terms": [
+   "regresyon",
+   "otomatik test",
+   "unit test"
+  ],
+  "local": "unittest ve kabul deneyi",
+  "provider": "module:unittest",
+  "alternative": "pytest",
+  "state": "LOCAL",
+  "public": "automated testing",
+  "role": "verification"
+ },
+ {
+  "category": "Security Analysis",
+  "terms": [
+   "güvenlik inceleme",
+   "security review"
+  ],
+  "local": "Salt okunur savunma incelemesi",
+  "provider": "role:security_quality",
+  "alternative": "Güven sınırı ve test",
+  "state": "LOCAL",
+  "public": "secure coding",
+  "role": "security_quality"
+ },
+ {
+  "category": "Dependency Auditing",
+  "terms": [
+   "bağımlılık denetimi",
+   "dependency audit"
+  ],
+  "local": "Manifest ve sürüm incelemesi",
+  "provider": "cli:pip-audit",
+  "alternative": "pip-audit ve yetkili SBOM",
+  "state": "GAP",
+  "public": "dependency audit python",
+  "role": "research"
+ },
+ {
+  "category": "Performance Profiling",
+  "terms": [
+   "profil çıkar",
+   "profiling",
+   "performans ölç"
+  ],
+  "local": "Python cProfile",
+  "provider": "module:cProfile",
+  "alternative": "py-spy",
+  "state": "LOCAL",
+  "public": "performance profiler",
+  "role": "diagnostics"
+ },
+ {
+  "category": "Windows Diagnostics",
+  "terms": [
+   "windows",
+   "win32"
+  ],
+  "local": "PowerShell ile ölçüm",
+  "provider": "cli:pwsh",
+  "alternative": "Sistem kayıtları",
+  "state": "LOCAL",
+  "public": "windows diagnostics",
+  "role": "diagnostics"
+ },
+ {
+  "category": "Linux Diagnostics",
+  "terms": [
+   "linux",
+   "wsl"
+  ],
+  "local": "İzinli çalışan Linux hedefi gerekli",
+  "provider": "skill:caes-diagnostics",
+  "alternative": "Yerel salt okunur teşhis",
+  "state": "BLOCKED",
+  "public": "linux diagnostics",
+  "role": "diagnostics"
+ },
+ {
+  "category": "Network Diagnostics",
+  "terms": [
+   "ağ teşhisi",
+   "network diagnostics"
+  ],
+  "local": "Yetkili uç için yerel gözlem",
+  "provider": "module:socket",
+  "alternative": "Servis durum kayıtları",
+  "state": "SCOPE",
+  "public": "network diagnostics",
+  "role": "diagnostics"
+ },
+ {
+  "category": "API Engineering",
+  "terms": [
+   "api tasarımı",
+   "openapi"
+  ],
+  "local": "Sözleşme ve istek testi",
+  "provider": "module:json",
+  "alternative": "OpenAPI doğrulayıcı",
+  "state": "LOCAL",
+  "public": "openapi validation",
+  "role": "architecture"
+ },
+ {
+  "category": "Database Intelligence",
+  "terms": [
+   "veritabanı",
+   "sql"
+  ],
+  "local": "SQLite EXPLAIN ve sentetik sorgu",
+  "provider": "module:sqlite3",
+  "alternative": "PostgreSQL planı ancak izinli hedef",
+  "state": "LOCAL",
+  "public": "sqlite query plan",
+  "role": "development"
+ },
+ {
+  "category": "Humanized Content",
+  "terms": [
+   "metin düzenle",
+   "doğal dil",
+   "humanize"
+  ],
+  "local": "Terim ve sayı koruma",
+  "provider": "role:verification",
+  "alternative": "Humanizer kontrollü editör",
+  "state": "LOCAL",
+  "public": "technical editing",
+  "role": "verification"
+ },
+ {
+  "category": "SEO and Accessibility",
+  "terms": [
+   "erişilebilirlik",
+   "seo",
+   "accessibility"
+  ],
+  "local": "Tarayıcı klavye ve kontrast ölçümü",
+  "provider": "skill:playwright",
+  "alternative": "axe-core, manuel ekran okuyucu",
+  "state": "LOCAL",
+  "public": "accessibility testing",
+  "role": "verification"
+ },
+ {
+  "category": "DevOps and Deployment",
+  "terms": [
+   "devops",
+   "dağıtım",
+   "deployment"
+  ],
+  "local": "Salt okunur dağıtım planı",
+  "provider": "role:architecture",
+  "alternative": "CI kontrolleri",
+  "state": "SCOPE",
+  "public": "deployment checks",
+  "role": "architecture"
+ },
+ {
+  "category": "Technical Documentation",
+  "terms": [
+   "teknik doküman",
+   "technical documentation"
+  ],
+  "local": "Sürümlü kanıt ve kaynak özeti",
+  "provider": "role:knowledge",
+  "alternative": "DocAgent, resmî belgeler",
+  "state": "LOCAL",
+  "public": "technical documentation",
+  "role": "knowledge"
+ }
+]

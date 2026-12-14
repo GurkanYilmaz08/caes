@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env*
+.venv/
+*.zip
+*.log
+*.jsonl
+.codex/
+.agents/
+**/receipt.json
+**/window.json
+**/owned.json
+**/config.toml
+**/caes-local-recovery/
+**/reports/
+**/research/radar/

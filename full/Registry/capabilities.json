@@ -1,0 +1,734 @@
+{
+ "schema": 1,
+ "as_of": "2026-12-13",
+ "transitions": {
+  "DISCOVERED": [
+   "EVALUATED",
+   "REJECTED"
+  ],
+  "EVALUATED": [
+   "SANDBOXED",
+   "REJECTED",
+   "DEPRECATED"
+  ],
+  "SANDBOXED": [
+   "VERIFIED",
+   "REJECTED",
+   "EVALUATED"
+  ],
+  "VERIFIED": [
+   "APPROVED",
+   "DEPRECATED",
+   "REJECTED",
+   "EVALUATED"
+  ],
+  "APPROVED": [
+   "ACTIVE",
+   "DEPRECATED",
+   "REJECTED"
+  ],
+  "ACTIVE": [
+   "MONITORED",
+   "DEPRECATED",
+   "REJECTED"
+  ],
+  "MONITORED": [
+   "DEPRECATED",
+   "REJECTED",
+   "EVALUATED"
+  ],
+  "DEPRECATED": [
+   "EVALUATED",
+   "REJECTED"
+  ],
+  "REJECTED": [
+   "EVALUATED"
+  ]
+ },
+ "entries": [
+  {
+   "name": "caes_architecture",
+   "type": "agent",
+   "scope": "Mimari uzmanı. Sistem sınırlarını, veri akışını ve geçiş maliyetini değerlendirir.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_architecture.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes_development",
+   "type": "agent",
+   "scope": "Geliştirme uzmanı. Atanan dosyalarda onaylı değişikliği ve testlerini uygular.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_development.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes_diagnostics",
+   "type": "agent",
+   "scope": "Teşhis uzmanı. Windows, Linux ve uygulama sorunlarını ölçümle inceler.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_diagnostics.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes_innovation",
+   "type": "agent",
+   "scope": "Ürün ve inovasyon uzmanı. Kullanıcı sorunlarını, rakipleri ve fırsatları inceler.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_innovation.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes_knowledge",
+   "type": "agent",
+   "scope": "Bilgi uzmanı. Yeniden kullanılabilir doğrulanmış bulguları ayıklar.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_knowledge.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes_research",
+   "type": "agent",
+   "scope": "Araştırma uzmanı. Birincil kaynakları ve bağımlılık seçeneklerini karşılaştırır.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_research.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes_security_quality",
+   "type": "agent",
+   "scope": "Güvenlik ve kalite uzmanı. Yetkili savunma incelemesi ve regresyon riskleri.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_security_quality.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes_verification",
+   "type": "agent",
+   "scope": "Doğrulama uzmanı. Kabul kriterlerini bağımsız ortamda kontrol eder.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/agents/caes_verification.toml",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes-diagnostics",
+   "type": "skill",
+   "scope": "Windows, Linux, sunucu, ağ bağlantısı ve uygulama arızalarında salt okunur teşhis, kök neden ve güvenli geri dönüş planı için kullan.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/skills/caes-diagnostics/SKILL.md",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes-verification",
+   "type": "skill",
+   "scope": "Önemli değişiklik, bağımsız kabul, regresyon veya tamamlanan işten doğrulanmış ders çıkarma gerektiğinde kullan.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/skills/caes-verification/SKILL.md",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "caes-research",
+   "type": "skill",
+   "scope": "Ürün fırsatı, önemli teknik karar, yabancı teknoloji ve yetenek açığında kaynak keşfi, karşılaştırma ve seçim. Rutin işlerde kullanma.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "primary agent"
+   ],
+   "state": "ACTIVE",
+   "grades": null,
+   "version": "1.1",
+   "commit": null,
+   "license": "MIT",
+   "url": "local://codex/skills/caes-research/SKILL.md",
+   "reviewed": true,
+   "approval": "Local profile installed with consent only",
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "humanizer",
+   "type": "editing skill",
+   "scope": "Edit prose for a specific reader. Remove inflated openers while preserving claims and voice.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "CAES + fixed fact checks",
+    "https://github.com/vale-cli/vale",
+    "https://github.com/vale-cli/write-good"
+   ],
+   "state": "DISCOVERED",
+   "grades": {
+    "fit": 3,
+    "quality_tests": 3,
+    "compatibility": 4,
+    "maintenance": 4,
+    "license": 4,
+    "security": null,
+    "documentation": 4,
+    "performance": null,
+    "popularity": 5
+   },
+   "version": "v4.0.0",
+   "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+   "license": "MIT",
+   "url": "https://github.com/blader/humanizer",
+   "reviewed": false,
+   "screen": {
+    "weight_covered": 80,
+    "points": 57.0,
+    "total": null,
+    "missing": [
+     "performance",
+     "security"
+    ],
+    "decision": "HOLD"
+   },
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "ponytail",
+   "type": "coding skill and plugin",
+   "scope": "Minimize implementation scope and reuse existing code. Optional hook-based mode tracking and context injection.",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "CAES + targeted tests",
+    "SQLite query plan review",
+    "https://github.com/rtk-ai/rtk"
+   ],
+   "state": "REJECTED",
+   "grades": {
+    "fit": 2,
+    "quality_tests": 3,
+    "compatibility": 2,
+    "maintenance": 4,
+    "license": 4,
+    "security": null,
+    "documentation": 2,
+    "performance": null,
+    "popularity": 5
+   },
+   "version": "v5.4.0",
+   "commit": "542ac6b59d2a178360218b27d3a4cd438fcea19e",
+   "license": "MIT",
+   "url": "https://github.com/DietrichGebert/ponytail",
+   "reviewed": false,
+   "screen": {
+    "weight_covered": 80,
+    "points": 46.0,
+    "total": null,
+    "missing": [
+     "performance",
+     "security"
+    ],
+    "decision": "HOLD"
+   },
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "scroll-craft",
+   "type": "project skill",
+   "scope": "scroll storytelling",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "Native CSS animation-timeline with SVG",
+    "Static composition",
+    "Motion scroll API"
+   ],
+   "state": "DISCOVERED",
+   "grades": {
+    "fit": 4,
+    "quality_tests": 3,
+    "security": null,
+    "maintenance": null,
+    "compatibility": 3,
+    "license": 4,
+    "performance": null,
+    "documentation": 4,
+    "popularity": null
+   },
+   "version": "0.3.1",
+   "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+   "license": "MIT",
+   "url": "https://github.com/nateherkai/scroll-craft",
+   "reviewed": false,
+   "screen": {
+    "weight_covered": 65,
+    "points": 47.0,
+    "total": null,
+    "missing": [
+     "maintenance",
+     "performance",
+     "popularity",
+     "security"
+    ],
+    "decision": "HOLD"
+   },
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "morluto/rea",
+   "type": "CLI / skill / MCP",
+   "scope": "Authorized software analysis only",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "Version and integrity metadata, documentation"
+   ],
+   "state": "DISCOVERED",
+   "grades": {
+    "fit": 2,
+    "compatibility": 0,
+    "license": 2,
+    "popularity": 5
+   },
+   "version": "rea-agents-7.1.0",
+   "commit": "4acbc17e9058441e635265adefe10b968f2d8fe8",
+   "license": "MIT",
+   "url": "https://github.com/morluto/rea",
+   "reviewed": false,
+   "screen": {
+    "weight_covered": 50,
+    "points": 19.0,
+    "total": null,
+    "missing": [
+     "documentation",
+     "maintenance",
+     "performance",
+     "quality_tests",
+     "security"
+    ],
+    "decision": "VETO"
+   },
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "sindresorhus/awesome",
+   "type": "catalog",
+   "scope": "Discovery links",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "OpenAI Plugins",
+    "GitHub REST"
+   ],
+   "state": "DISCOVERED",
+   "grades": {
+    "fit": 4,
+    "compatibility": 5,
+    "license": 5,
+    "documentation": 4,
+    "popularity": 5
+   },
+   "version": null,
+   "commit": "bc98e517ddca672f55f9857d714fc3ea3c3540b2",
+   "license": "CC0-1.0",
+   "url": "https://github.com/sindresorhus/awesome",
+   "reviewed": false,
+   "screen": {
+    "weight_covered": 55,
+    "points": 49.0,
+    "total": null,
+    "missing": [
+     "maintenance",
+     "performance",
+     "quality_tests",
+     "security"
+    ],
+    "decision": "HOLD"
+   },
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "openai/skills",
+   "type": "historic catalog",
+   "scope": "Legacy samples",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "openai/plugins"
+   ],
+   "state": "DEPRECATED",
+   "grades": {
+    "fit": 2,
+    "compatibility": 3,
+    "maintenance": 1,
+    "documentation": 3,
+    "popularity": 5
+   },
+   "version": null,
+   "commit": "49f948faa9258a0c61caceaf225e179651397431",
+   "license": "per component / unknown",
+   "url": "https://github.com/openai/skills",
+   "reviewed": false,
+   "screen": {
+    "weight_covered": 55,
+    "points": 26.0,
+    "total": null,
+    "missing": [
+     "license",
+     "performance",
+     "quality_tests",
+     "security"
+    ],
+    "decision": "HOLD"
+   },
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "openai/plugins",
+   "type": "catalog",
+   "scope": "Current example catalog",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "OpenAI docs"
+   ],
+   "state": "DISCOVERED",
+   "grades": null,
+   "version": null,
+   "commit": "31d70cc1dabdeb08f4e12e9b2209de4d262e7f96",
+   "license": "per component / unknown",
+   "url": "https://github.com/openai/plugins",
+   "reviewed": false,
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "pypa/pip-audit",
+   "type": "candidate",
+   "scope": "Python dependency review",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "skjold"
+   ],
+   "state": "DISCOVERED",
+   "grades": null,
+   "version": "v2.10.1",
+   "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+   "license": "Apache-2.0",
+   "url": "https://github.com/pypa/pip-audit",
+   "reviewed": false,
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "facebookresearch/DocAgent",
+   "type": "candidate",
+   "scope": "Python technical documentation",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "CAES knowledge and local AST"
+   ],
+   "state": "DISCOVERED",
+   "grades": null,
+   "version": null,
+   "commit": "f27f68574ee18a9a64460229e5abcb4ce77b8c24",
+   "license": "MIT",
+   "url": "https://github.com/facebookresearch/DocAgent",
+   "reviewed": false,
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "elara-labs/code-context-engine",
+   "type": "candidate",
+   "scope": "Code context lookup",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "rg and Git"
+   ],
+   "state": "DISCOVERED",
+   "grades": null,
+   "version": null,
+   "commit": "75071156e08a145fab17c8ce30bb5f418286f434",
+   "license": "MIT",
+   "url": "https://github.com/elara-labs/code-context-engine",
+   "reviewed": false,
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "dequelabs/axe-core",
+   "type": "candidate",
+   "scope": "Browser accessibility",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "Playwright and manual keyboard checks"
+   ],
+   "state": "DISCOVERED",
+   "grades": null,
+   "version": null,
+   "commit": "6890d81f92f698fd384f967827ac65a9413af196",
+   "license": "MPL-2.0",
+   "url": "https://github.com/dequelabs/axe-core",
+   "reviewed": false,
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  },
+  {
+   "name": "twu/skjold",
+   "type": "candidate",
+   "scope": "Dependency warnings",
+   "last_check": "2026-12-13",
+   "interval_days": 30,
+   "alternatives": [
+    "pip-audit"
+   ],
+   "state": "DISCOVERED",
+   "grades": null,
+   "version": "v0.6.2",
+   "commit": "37886b69f380a5cc24b490a879d033de08213750",
+   "license": "MIT",
+   "url": "https://github.com/twu/skjold",
+   "reviewed": false,
+   "approval": null,
+   "permissions": "No automatic grants",
+   "rollback": "caes.py uninstall",
+   "tests": "Check local acceptance",
+   "evidence": "MANIFEST.json + verify",
+   "security": "Review required",
+   "limitations": "No inherited grants"
+  }
+ ],
+ "radar": {
+  "version": 1,
+  "enabled": false,
+  "scope": "public observations only, optional local pilot",
+  "queue": "research/radar/state.json",
+  "policy": "registry/radar-policy.json",
+  "workflow": "playbooks/research.md",
+  "snapshot": "Evidence/summary.json"
+ }
+}

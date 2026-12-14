@@ -1,0 +1,6 @@
+* -text
+*.md diff
+*.py diff
+*.json diff
+*.toml diff
+*.ps1 diff

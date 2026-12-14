@@ -1,0 +1,237 @@
+{
+ "format": 1,
+ "version": "1.4.0",
+ "core": "1.1.0",
+ "skills": "1.1.0",
+ "agents": "1.1.0",
+ "registry": "1.1.0",
+ "policy": "1.0.0",
+ "knowledge": "1.1.0",
+ "platforms": {
+  "Windows": "isolated test target",
+  "Linux": "unverified",
+  "macOS": "unverified"
+ },
+ "files": {
+  "Core/acceptance.json": {
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "version": "1.0.0",
+   "target": "central/benchmarks/phase3/acceptance.json"
+  },
+  "Core/decision-template.md": {
+   "sha256": "d06da4a5973a4880ca0ceee6eecfe60c8250eb163f8a73b41c83c4123a3bd7a7",
+   "version": "1.0.0",
+   "target": "central/research/decision-template.md"
+  },
+  "Core/global.json": {
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "version": "1.0.0",
+   "target": "central/benchmarks/phase3/global.json"
+  },
+  "Core/playbooks/capabilities.md": {
+   "sha256": "747c35e4338b5e3b175b119067843d2f14fbb0b586f167d614a1e157ff8dd771",
+   "version": "1.4.0",
+   "target": "central/playbooks/capabilities.md"
+  },
+  "Core/playbooks/diagnostics.md": {
+   "sha256": "c917e4e35ed234278271d4485ce2d8cb46ac517face5cb0cb929b0d1f112c023",
+   "version": "1.1.0",
+   "target": "central/playbooks/diagnostics.md"
+  },
+  "Core/playbooks/orchestration.md": {
+   "sha256": "a732f6c94af4b84ae049fbafc779a147aa0ea03ebdd1af9eaa0c8bc298b16da9",
+   "version": "1.3.0",
+   "target": "central/playbooks/orchestration.md"
+  },
+  "Core/playbooks/research.md": {
+   "sha256": "fbd277a9a4c5c166dfce697c36017f162a7ee9f3bf94f44ffb900f88546f4d5b",
+   "version": "1.4.0",
+   "target": "central/playbooks/research.md"
+  },
+  "Core/playbooks/verification.md": {
+   "sha256": "8a6530d44df6f10fc3c9baf260cd75b3a5776e9e3047f69d9627a26792c18deb",
+   "version": "1.4.0",
+   "target": "central/playbooks/verification.md"
+  },
+  "Core/profile/AGENTS.md": {
+   "sha256": "30badfcb77ea3c05c60da63626a323939f7180cdbef0887884e24facebef5ee3",
+   "version": "1.4.0",
+   "target": "profile/AGENTS.md"
+  },
+  "Core/profile/agents/caes_architecture.toml": {
+   "sha256": "7bd7a88aea9abf5cd10757ccc46b7652740582ebb976e087446dd309e1e9fd27",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_architecture.toml"
+  },
+  "Core/profile/agents/caes_development.toml": {
+   "sha256": "b6740ad9bee62ba567ed43c48cdda0a298d71453ff5a7a82c01726872028b9dd",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_development.toml"
+  },
+  "Core/profile/agents/caes_diagnostics.toml": {
+   "sha256": "880e41a6e281b11e0d23f736b32303332b958088c40ca670a5efc814a4450f38",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_diagnostics.toml"
+  },
+  "Core/profile/agents/caes_innovation.toml": {
+   "sha256": "0c537df47bd099b47d7fb10c5f305260c10cba6ae0e437b3307da2b3e6e4742c",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_innovation.toml"
+  },
+  "Core/profile/agents/caes_knowledge.toml": {
+   "sha256": "ebcad33d884412767620f2b275b3a54dcb5ea0ff7c207e6a97331f284bfaddb0",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_knowledge.toml"
+  },
+  "Core/profile/agents/caes_research.toml": {
+   "sha256": "68abd759bdf2dedc7119534bd4c40361acfc80ef72268fc2b65bf28266696427",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_research.toml"
+  },
+  "Core/profile/agents/caes_security_quality.toml": {
+   "sha256": "dd95b067dc712f27b475028d79cfbfe14d66a7998234b6ef870e0f62e8b4c540",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_security_quality.toml"
+  },
+  "Core/profile/agents/caes_verification.toml": {
+   "sha256": "04d1d0471d95508cccbc19007615ce8f6219d61eb627179ff3cf4ab2e300fcd5",
+   "version": "1.1.0",
+   "target": "profile/agents/caes_verification.toml"
+  },
+  "Core/profile/skills/caes-diagnostics/SKILL.md": {
+   "sha256": "2696e305e96ed73ef30775a216f2134143062e22bcc67b44019d5312be5f451f",
+   "version": "1.1.0",
+   "target": "profile/skills/caes-diagnostics/SKILL.md"
+  },
+  "Core/profile/skills/caes-research/SKILL.md": {
+   "sha256": "b591ea05c3c05864fe35cee143e330ca4b4d1b7766e847a873e38509b3635616",
+   "version": "1.4.0",
+   "target": "profile/skills/caes-research/SKILL.md"
+  },
+  "Core/profile/skills/caes-verification/SKILL.md": {
+   "sha256": "2571576eceaeb180542a510900fedb7caaa61c4a039db157808a1f07f5504eec",
+   "version": "1.1.0",
+   "target": "profile/skills/caes-verification/SKILL.md"
+  },
+  "Knowledge/2026-12-13-portable.md": {
+   "sha256": "12f3b41885cdc767c9ef7d59f9c86bf7510ae4ee74eb91de0d200e29ae29fe00",
+   "version": "1.0.0",
+   "target": "central/knowledge/2026-12-13-portable.md"
+  },
+  "Knowledge/template.md": {
+   "sha256": "294792d5e62795c913569e45fe363d0df456c488b5e5b025b5a70d7b09afb6fd",
+   "version": "1.0.0",
+   "target": "central/knowledge/template.md"
+  },
+  "OPERATIONS.md": {
+   "sha256": "37342356aee732449014c7d33b03d3aca98c8ea0f5bb14c879510a6ee5255a3f",
+   "version": "1.3.0",
+   "target": null
+  },
+  "Operations/Windows/period.py": {
+   "sha256": "4f18757376da6ceb79ed1a2d0906bd9f2eb14154b664db008af89aa4f6b9f4dc",
+   "version": "1.4.0",
+   "target": "central/operations/period.py"
+  },
+  "Operations/Windows/windows.ps1": {
+   "sha256": "aa8cc83a4b1071d5716601d4930c1b88ebf2499eca6091fa2c46f109519f86f8",
+   "version": "1.4.0",
+   "target": "central/operations/windows.ps1"
+  },
+  "Operations/caes.py": {
+   "sha256": "b7a19bcbdac1f3ba6459e4174563718524d8d8ecb2f51fe57eabe7f17243f383",
+   "version": "1.4.0",
+   "target": "central/caes.py"
+  },
+  "Operations/lifecycle.py": {
+   "sha256": "a3486953eb4f0312c21f8f721d166c42a9bf2d147868743789aee837a12a4a7d",
+   "version": "1.4.0",
+   "target": "central/operations/lifecycle.py"
+  },
+  "Operations/scripts/inventory.py": {
+   "sha256": "2609fb091eb3fd8e224fa858614b3b3a056706685388013ef170d9aec68fd742",
+   "version": "1.4.0",
+   "target": "central/scripts/inventory.py"
+  },
+  "Operations/scripts/phase4/capability.py": {
+   "sha256": "1ac023dfefd7bb341e020477aec1a8ff25d3338ed91ade97f35c604be8d8756b",
+   "version": "1.1.0",
+   "target": "central/scripts/phase4/capability.py"
+  },
+  "Operations/scripts/phase6/feeds.py": {
+   "sha256": "ccbdd6662f72c269ca7b2f2a134e1a7f27e1ee06e56249e3832d9d6473870b6b",
+   "version": "1.1.0",
+   "target": "central/scripts/phase6/feeds.py"
+  },
+  "Operations/scripts/phase6/radar.py": {
+   "sha256": "c70bd93514aaf05404da83f0804c2c9f776a864a43ad2e0e88fc40fb89ee4e6e",
+   "version": "1.1.0",
+   "target": "central/scripts/phase6/radar.py"
+  },
+  "Operations/scripts/research.py": {
+   "sha256": "e5f8e60c073ac823cd10daa13b6e23ebc6764296c3698b4f8cb6893fb45a400e",
+   "version": "1.4.0",
+   "target": "central/scripts/research.py"
+  },
+  "Operations/selftest.py": {
+   "sha256": "7287f22d15fb4ed4d9c190507053a023dc3d7b5ba7c01ba362c9301a47bf4dd5",
+   "version": "1.0.0",
+   "target": "central/operations/selftest.py"
+  },
+  "Registry/capabilities.json": {
+   "sha256": "2e46fa0998c35aeb301573957d1bbecccba6a0eb47a67fd06252f0ce98026357",
+   "version": "1.4.0",
+   "target": "central/registry/capabilities.json"
+  },
+  "Registry/categories.json": {
+   "sha256": "565882f6540080a8cec09d8efdd89c98e00fcc9f94c83af7c06292890a3a17d2",
+   "version": "1.1.0",
+   "target": "central/registry/categories.json"
+  },
+  "Registry/inventory.json": {
+   "sha256": "9188e4d107daab1768e3dc1de6a5c6170f8c28a085ddc2c5376aa542b7f35e9e",
+   "version": "1.0.0",
+   "target": "central/registry/inventory.json"
+  },
+  "Registry/radar-policy.json": {
+   "sha256": "3c3251e58db4ca12b0c8f49f232195d1b97d1e15ba8c290f852809b34a84a6d0",
+   "version": "1.0.0",
+   "target": "central/registry/radar-policy.json"
+  },
+  "Registry/scoring.json": {
+   "sha256": "b94ecdb2d6a5973788e7452422aff14a06fa43b7a6218481588304cf03ad1622",
+   "version": "1.1.0",
+   "target": "central/registry/scoring.json"
+  },
+  "Registry/sources.json": {
+   "sha256": "6f2ab7475261ef744287ff136503d977e13adcac65a00168bea5aa22118d003b",
+   "version": "1.1.0",
+   "target": "central/registry/sources.json"
+  },
+  "setup.py": {
+   "sha256": "9b5c855404fd64201e9862f36253eab6c098d11c452da3d0bb0623faa72c9ae3",
+   "version": "1.0.0",
+   "target": null
+  },
+  "Operations/scripts/strategy.py": {
+   "target": "central/scripts/strategy.py",
+   "sha256": "f40c53a9694ebc6c5a7781ecb58bbe4425a5009ee47095e277035366c0ed8398",
+   "version": "1.4.0"
+  },
+  "Operations/scripts/test_strategy.py": {
+   "target": "central/scripts/test_strategy.py",
+   "sha256": "52c6a8263edb69583c2afeb0413855ada7b38637c61fbca23360e9e85f38e955",
+   "version": "1.4.0"
+  },
+  "Knowledge/origin-v1.md": {
+   "target": "central/knowledge/origin-v1.md",
+   "sha256": "0403a1341a8249d318f24c7a7d9a196ce822ae953b30e411dd71eed023bf57d2",
+   "version": "1.3.0"
+  },
+  "Knowledge/journey-v1.md": {
+   "target": "central/knowledge/journey-v1.md",
+   "sha256": "30c67eac43688fa5ad946ee34732554523c1a982786f491495dab1b2fcbe7a87",
+   "version": "1.4.0"
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "plugins": [],
+ "routing": {
+  "rule": "Use local candidates and policy before public research."
+ }
+}

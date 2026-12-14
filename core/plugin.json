@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "caes",
+  "version": "1.4.0",
+  "description": "Discover missing product capabilities and verify engineering decisions.",
+  "license": "MIT",
+  "author": {
+    "name": "CAES contributors"
+  }
+}
