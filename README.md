@@ -14,6 +14,18 @@ CAES is an independent, community-led engineering project for Codex. It is not a
 
 [Quick start](#quick-start) · [Installation](docs/install.md) · [Architecture](docs/architecture.md) · [Examples](examples/README.md) · [Evidence](docs/evidence.md) · [Challenge the design](docs/first-discussion.md)
 
+## Your first request in Codex
+
+After installation, paste one of these into Codex chat.
+
+- **Core** · `$caes How can a user resume an interrupted import? Suggest one missing step and one test.`
+- **Full** · `$caes-research Suggest two GitHub queries for CSV validation. Stop before going online.`
+- **Natural request** · “Could restarting an import create duplicates? Review without editing files.”
+
+Full alone does not install `$caes`. Automatic skill selection in an independent model session remains unverified.
+
+[16 copyable prompts](examples/prompts.md) · [GitHub research guide](docs/github-research.md)
+
 ## Try the problem first
 
 In our [two-guide example](examples/reader.json), each page has an exit. At the bottom, each guide points to the other. A single return control always leads to the index. A user who came from the other guide may have lost their place.
@@ -38,9 +50,7 @@ Choose one entry point. Core works independently. Full includes its own speciali
 | Included | One skill and three focused references | Three skills, eight role definitions, CLI, registry, playbooks and knowledge |
 | Background jobs | None | Off by default |
 
-**Core.** Review and copy `core/skills/caes` into a trusted project's `.agents/skills/caes`. Stop if that name already exists. Reopen the project and try this prompt.
-
-> Use $caes to review a help center where every link works. What might still prevent a reader from resuming their task? Give one counterexample and a test. Keep it read-only.
+**Core.** Review and copy `core/skills/caes` into a trusted project's `.agents/skills/caes`. Stop if that name already exists. Reopen the project.
 
 **Full.** From a reviewed checkout, preview an isolated profile with PowerShell.
 
