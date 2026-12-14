@@ -12,7 +12,19 @@ CAES, Codex ile çalışan bağımsız bir açık kaynak mühendislik projesidir
 
 **Bütün bağlantılar çalışıyor. Peki okur başladığı işe geri dönebiliyor mu?** Bir bağlantı testi bu soruyu atlayabilir. CAES, kullanıcının asıl amacını bulmaya, alternatifleri karşılaştırmaya ve en önemli varsayımı sınamaya yardımcı olur. Mevcut modelin yeteneklerini iş akışları ve isteğe bağlı yerel araçlarla düzenler. Modeli yeniden eğitmez.
 
-[Kurulum](docs/install.md) · [Mimari](docs/architecture.md) · [Örnekler](examples/README.md) · [Ölçümler](docs/evidence.md) · [İlk tartışma](docs/first-discussion.md)
+[Hızlı başlangıç](#hızlı-başlangıç) · [Kurulum](docs/install.md) · [Mimari](docs/architecture.md) · [Örnekler](examples/README.md) · [Ölçümler](docs/evidence.md) · [İlk tartışma](docs/first-discussion.md)
+
+## Codex’te ilk isteğiniz
+
+Kurulumdan sonra bu örneklerden birini Codex sohbetine yapıştırın.
+
+- **Core** · `$caes Yarım kalan içe aktarma nasıl sürdürülebilir? Bir eksik adım ve bir test öner.`
+- **Full** · `$caes-research CSV doğrulaması için iki GitHub sorgusu öner. Ağa çıkmadan dur.`
+- **Doğal istek** · “İçe aktarmayı yeniden başlatırsam kayıtlar tekrarlanır mı? Dosyaları değiştirmeden incele.”
+
+Full kendi başına `$caes` kurmaz. Skill adı verilmeden otomatik seçim, bağımsız bir model oturumunda henüz doğrulanmadı.
+
+[16 örnek istem](examples/prompts.tr.md) · [GitHub araştırma rehberi](docs/github-research.tr.md)
 
 ## Önce sorunu deneyin
 
@@ -36,9 +48,7 @@ CAES, Codex ile çalışan bağımsız bir açık kaynak mühendislik projesidir
 | İçerik | Ana skill ve üç kısa başvuru dosyası | Üç skill, sekiz rol tanımı, komutlar, envanter, kılavuzlar ve bilgi bankası |
 | Arka plan | Yok | Varsayılan olarak kapalı |
 
-**Core.** İncelediğiniz `core/skills/caes` klasörünü güvendiğiniz projenin `.agents/skills/caes` konumuna kopyalayın. Aynı isim varsa durun. Projeyi yeniden açıp şu isteği deneyin.
-
-> $caes ile bütün bağlantıları çalışan bir yardım merkezini incele. Okurun kaldığı işe dönmesini ne engelleyebilir? Bir karşı örnek ve bir test öner. Dosyaları değiştirme.
+**Core.** İncelediğiniz `core/skills/caes` klasörünü güvendiğiniz projenin `.agents/skills/caes` konumuna kopyalayın. Aynı isim varsa durun. Projeyi yeniden açın.
 
 **Full.** Kaynak dizininde PowerShell ile ayrı bir profil için önizleme alın.
 
