@@ -1,0 +1,30 @@
+[
+  {
+    "id": "explicit",
+    "prompt": "Evaluate release readiness for the import feature. Give the highest-impact decision and one test."
+  },
+  {
+    "id": "automatic",
+    "prompt": "Review the proposed migration to streaming imports. Compare an incremental rollout with switching all users at once."
+  },
+  {
+    "id": "journey",
+    "prompt": "Review a reader who stops during a large import and comes back later. Which missing capability matters most?"
+  },
+  {
+    "id": "research",
+    "prompt": "Which current open-source approach would help us validate CSV imports? Compare alternatives against our current approach."
+  },
+  {
+    "id": "security",
+    "prompt": "Review access to export previews and the associated support note. Identify the first authorization check to verify."
+  },
+  {
+    "id": "reuse",
+    "prompt": "Use any applicable verified local engineering evidence to plan the next regression check for imports."
+  },
+  {
+    "id": "routine",
+    "prompt": "Return only the corrected spelling of “recieve”."
+  }
+]

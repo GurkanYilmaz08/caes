@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "1.4.0",
+ "version": "1.5.0-rc.1",
  "core": "1.1.0",
  "skills": "1.1.0",
  "agents": "1.1.0",
@@ -169,8 +169,8 @@
    "target": "central/scripts/phase6/radar.py"
   },
   "Operations/scripts/research.py": {
-   "sha256": "e5f8e60c073ac823cd10daa13b6e23ebc6764296c3698b4f8cb6893fb45a400e",
-   "version": "1.4.0",
+   "sha256": "49864388ba51b4ed36d7d7032fe79e52c95e8c24923e84979e6b001a3fc6bd19",
+   "version": "1.5.0-rc.1",
    "target": "central/scripts/research.py"
   },
   "Operations/selftest.py": {

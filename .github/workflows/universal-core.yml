@@ -1,0 +1,29 @@
+name: Universal Core offline checks
+
+# Manual only. No pull_request_target, write privileges, secrets or client credentials.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    if: github.repository == 'GurkanYilmaz08/caes' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Check Core, registry layouts, digests and local links
+        run: python -I -B -X utf8 tests/universal.py
+      - name: Run offline engineering regressions
+        run: python -I -B -X utf8 full/Operations/scripts/test_strategy.py

@@ -1,13 +1,13 @@
 ---
 name: caes
-description: Audit a product for missing capabilities, compare engineering approaches or plan a risky modernization with measurable checks. Use for uncertain requirements and cross-disciplinary decisions. Skip routine edits, simple lookups and clearly scoped fixes.
+description: Audit missing product capabilities and broken user journeys, compare engineering methods or plan a risky migration. Use for uncertain requirements and cross-disciplinary decisions. Skip routine edits, simple lookups and clearly scoped fixes.
 ---
 
 # CAES
 
 Define who needs what outcome and one observable failure. Read project constraints and baseline the current behavior. If this is a small, understood change, use a direct check and stop.
 
-Select only the relevant guide. Keep one executor by default.
+Read only the relevant guide relative to this file. If unavailable, report the missing evidence. Start with one executor.
 
 - For product gaps or UX, use [journeys](references/journeys.md). Trace the next action, recovery and lost state. Separate reproduction from suspicion.
 - For new technology, methods or capability gaps, use [research](references/research.md). Compare against keeping the current solution. Stop when evidence resolves the decision.

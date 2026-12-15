@@ -13,10 +13,27 @@ import time
 from urllib import request, error, parse
 
 ROOT = Path(__file__).resolve().parents[1]
+# The source tree has immutable inputs beside Operations. Installed data lives
+# under the center. Never search the working directory or a personal profile.
+SOURCE_TREE = ROOT.name == 'Operations' and ROOT.parent.name == 'full'
+REGISTRY = ROOT.parent / 'Registry' if SOURCE_TREE else ROOT / 'registry'
+
+
+def registry_json(name):
+    if name not in ('scoring.json', 'sources.json'):
+        raise ValueError('unexpected registry key')
+    path = REGISTRY / name
+    if (path.resolve(strict=True) != path or not path.is_file()
+            or path.stat().st_nlink != 1 or REGISTRY.is_junction()
+            or REGISTRY.is_symlink() or path.is_symlink()):
+        raise ValueError('unsafe registry input')
+    return json.loads(path.read_text(encoding='utf8'))
+
+
 API = 'https://api.github.com'
 RAW = 'https://raw.githubusercontent.com'
 STAMP = lambda: dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
-WEIGHTS = json.loads((ROOT/'registry/scoring.json').read_text(encoding='utf8'))['weights']
+WEIGHTS = registry_json('scoring.json')['weights']
 BUDGET = {'simple':(0,0),'medium':(2,26),'complex':(3,40),'critical':(3,40)}
 def digest(b):
     return hashlib.sha256(b).hexdigest()
@@ -48,7 +65,7 @@ def capability(needs,available=()):
     if not needs: return status
     reg={'skills':[],'plugins':[],'global_mcp_names':[]}
     # Alternate profiles cannot consult the personal discovery root.
-    using_default=not os.environ.get('CODEX_HOME') or Path(os.environ['CODEX_HOME']).resolve()==(ROOT.parent).resolve()
+    using_default = not SOURCE_TREE and (not os.environ.get('CODEX_HOME') or Path(os.environ['CODEX_HOME']).resolve() == ROOT.parent)
     if using_default and any(n.startswith(('skill:','plugin:','mcp:')) for g in needs for n in g.split('|')):
         spec=importlib.util.spec_from_file_location('local_inventory',ROOT/'scripts/inventory.py')
         mod=importlib.util.module_from_spec(spec)
@@ -222,7 +239,7 @@ def discover(plan,terms,language=None,topic=None,stars=10,since=None,updated=Non
     return report
 
 def catalogs():
-    entries=json.loads((ROOT/'registry/sources.json').read_text(encoding='utf8'))['repositories']
+    entries=registry_json('sources.json')['repositories']
     out={}
     client=Client(6)
     for item in entries:
@@ -263,6 +280,8 @@ def main():
     ap.add_argument('--save',help='optional new local evidence slug')
     ap.add_argument('--public',action='store_true',help='Authorize reviewed public queries for this run')
     args=ap.parse_args()
+    if SOURCE_TREE and args.save:
+        ap.error('saving requires an installed center')
     if args.mode in ('run','catalogs') and not args.public:
         ap.error('review the query and authorize public access with --public')
     plan=route(args.level,args.need,args.available,args.novel)

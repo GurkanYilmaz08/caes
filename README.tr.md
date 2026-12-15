@@ -6,7 +6,9 @@
 
 *Uygula, keşfet, sorgula ve geliştir.*
 
-**v1.4.0** · [MIT](LICENSE) · [Yalıtılmış Windows testleri](docs/evidence.md) · GitHub CI sonucu yok
+**Kararlı v1.4.0** · [MIT](LICENSE) · [Yalıtılmış Windows testleri](docs/evidence.md) · GitHub CI sonucu yok
+
+[Universal Core v1.5.0-rc.1 pilotu](docs/universal.tr.md) · [İstemci kanıtları ve sınırlar](docs/pilot.md) · Yeni sürüm yayımlanmadı.
 
 CAES, Codex ile çalışan bağımsız bir açık kaynak mühendislik projesidir. OpenAI ile resmî bir bağı, onayı veya destek ilişkisi yoktur.
 
