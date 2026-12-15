@@ -123,3 +123,43 @@ with tempfile.TemporaryDirectory(prefix="CAES test ") as tmp:
     else:
         raise AssertionError("tampering missed")
     print("Backup, collision, rollback, uninstall, preservation and manifest checks OK")
+
+    # Use disposable, relabelled copies of the same implementation to exercise
+    # the new updater. This cannot retrofit the updater in an existing RC1.
+    home = base / "channels" / ".codex"
+    center = home / "caes"
+    env["CODEX_HOME"] = str(home)
+    candidate = shutil.copytree(pkg, base / "channel-input")
+    def label(version):
+        index = lc.obj(pkg / "MANIFEST.json")
+        index["version"] = version
+        (candidate / "MANIFEST.json").write_bytes(lc.J(index))
+        return hashlib.sha256((candidate / "MANIFEST.json").read_bytes()).hexdigest()
+
+    label("1.4.0")
+    lc.install(candidate, home, apply=True)
+    receipt = center / "operations/receipt.json"
+    before = receipt.read_bytes()
+    args = ["update", "--file", str(candidate), "--sha", label("1.5.0-rc.2")]
+    cli(*args, "--apply", expected=1)
+    cli(*args, "--allow-pre", expected=2)
+    cli("status", "--allow-prerelease", expected=2)
+    assert receipt.read_bytes() == before
+    assert cli(*args, "--allow-prerelease")["status"] == "PREVIEW"
+    assert receipt.read_bytes() == before
+    assert cli(*args, "--allow-prerelease", "--apply")["status"] == "INSTALLED"
+    assert cli("update")["version"] == "1.5.0-rc.2"
+    assert cli("status")["version"] == "1.5.0-rc.2"
+    args[-1] = label("1.5.0-rc.10")
+    cli(*args, "--apply", expected=1)
+    cli(*args, "--apply", "--allow-prerelease")
+    args[-1] = label("1.5.0")
+    cli(*args, "--apply")
+    assert cli("status")["version"] == "1.5.0"
+    assert cli(*args, "--apply")["changes"] == 0
+    for rejected in ("1.5.0+other", "1.5.0-rc.10", "1.6.0-rc.01"):
+        args[-1] = label(rejected)
+        cli(*args, "--allow-prerelease", "--apply", expected=1)
+    assert cli("status")["version"] == "1.5.0"
+    cli("uninstall", "--apply")
+    print("Managed channel consent, preview, promotion and downgrade checks OK")

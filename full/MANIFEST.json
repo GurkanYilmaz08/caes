@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "1.4.0",
+ "version": "1.5.0-rc.2",
  "core": "1.1.0",
  "skills": "1.1.0",
  "agents": "1.1.0",
@@ -99,18 +99,18 @@
    "target": "profile/agents/caes_verification.toml"
   },
   "Core/profile/skills/caes-diagnostics/SKILL.md": {
-   "sha256": "2696e305e96ed73ef30775a216f2134143062e22bcc67b44019d5312be5f451f",
-   "version": "1.1.0",
+   "sha256": "119a4dd920f58bd599f8a0d434b6649c23fd9e5ee43eee976a90612826a91cbd",
+   "version": "1.5.0-rc.2",
    "target": "profile/skills/caes-diagnostics/SKILL.md"
   },
   "Core/profile/skills/caes-research/SKILL.md": {
-   "sha256": "b591ea05c3c05864fe35cee143e330ca4b4d1b7766e847a873e38509b3635616",
-   "version": "1.4.0",
+   "sha256": "7a33b921bac0639118efe76a0b91708aa3e408301cbaa7e4a70c927b9a9b26cd",
+   "version": "1.5.0-rc.2",
    "target": "profile/skills/caes-research/SKILL.md"
   },
   "Core/profile/skills/caes-verification/SKILL.md": {
-   "sha256": "2571576eceaeb180542a510900fedb7caaa61c4a039db157808a1f07f5504eec",
-   "version": "1.1.0",
+   "sha256": "7fb886cacac2514842435f80d6b5f88f9961d37ec736c67dc50c4f4ad247db8c",
+   "version": "1.5.0-rc.2",
    "target": "profile/skills/caes-verification/SKILL.md"
   },
   "Knowledge/2026-12-13-portable.md": {
@@ -119,8 +119,8 @@
    "target": "central/knowledge/2026-12-13-portable.md"
   },
   "Knowledge/template.md": {
-   "sha256": "294792d5e62795c913569e45fe363d0df456c488b5e5b025b5a70d7b09afb6fd",
-   "version": "1.0.0",
+   "sha256": "47092ef3bfb48c0b918065a90b398a7ed8b7a38e1da7fb8eac627b078be70935",
+   "version": "1.5.0-rc.2",
    "target": "central/knowledge/template.md"
   },
   "OPERATIONS.md": {
@@ -139,13 +139,13 @@
    "target": "central/operations/windows.ps1"
   },
   "Operations/caes.py": {
-   "sha256": "b7a19bcbdac1f3ba6459e4174563718524d8d8ecb2f51fe57eabe7f17243f383",
-   "version": "1.4.0",
+   "sha256": "d8f6ae494728c8fb4805efcef01c988b1757e908a2544d043af7ff977b3bb09f",
+   "version": "1.5.0-rc.2",
    "target": "central/caes.py"
   },
   "Operations/lifecycle.py": {
-   "sha256": "a3486953eb4f0312c21f8f721d166c42a9bf2d147868743789aee837a12a4a7d",
-   "version": "1.4.0",
+   "sha256": "8645e15a547cfa75193b7bd9eea64b0ef537b93163bfc95ebb02ef170b1e2eb5",
+   "version": "1.5.0-rc.2",
    "target": "central/operations/lifecycle.py"
   },
   "Operations/scripts/inventory.py": {
@@ -169,8 +169,8 @@
    "target": "central/scripts/phase6/radar.py"
   },
   "Operations/scripts/research.py": {
-   "sha256": "e5f8e60c073ac823cd10daa13b6e23ebc6764296c3698b4f8cb6893fb45a400e",
-   "version": "1.4.0",
+   "sha256": "49864388ba51b4ed36d7d7032fe79e52c95e8c24923e84979e6b001a3fc6bd19",
+   "version": "1.5.0-rc.1",
    "target": "central/scripts/research.py"
   },
   "Operations/selftest.py": {

@@ -1,0 +1,39 @@
+name: Universal Core offline checks
+
+# Manual on main or the initial opening of the in-repository pilot draft.
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    if: >-
+      github.repository == 'GurkanYilmaz08/caes' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' && github.run_attempt == '1' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/universal-core' && github.event.pull_request.draft == true))
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Check Core, registry layouts, digests and local links
+        run: python -I -B -X utf8 tests/universal.py
+      - name: Check version policy and evidence counts
+        run: python -I -B -X utf8 tests/corrections.py
+      - name: Run offline engineering regressions
+        run: python -I -B -X utf8 full/Operations/scripts/test_strategy.py

@@ -6,7 +6,9 @@
 
 *Don't just execute. Discover, reason, improve and evolve.*
 
-**v1.4.0** · [MIT](LICENSE) · [Windows isolated tests](docs/evidence.md) · Hosted CI unverified
+**Stable v1.4.0** · [MIT](LICENSE) · [Windows isolated tests](docs/evidence.md) · Hosted CI unverified
+
+[Universal Core v1.5.0-rc.2 pilot](docs/universal.md) · [Targeted checks](docs/corrections.md) · [RC1 baseline](docs/pilot.md) · Unreleased.
 
 CAES is an independent, community-led engineering project for Codex. It is not affiliated with, endorsed by or supported by OpenAI.
 

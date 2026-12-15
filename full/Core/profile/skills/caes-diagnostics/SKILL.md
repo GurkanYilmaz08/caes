@@ -1,5 +1,7 @@
 ---
 name: caes-diagnostics
+metadata:
+  internal: "true"
 description: Windows, Linux, sunucu, ağ bağlantısı ve uygulama arızalarında salt okunur teşhis, kök neden ve güvenli geri dönüş planı için kullan.
 ---
 

@@ -1,5 +1,7 @@
 # Installation and recovery
 
+These instructions cover the stable Codex distribution. For the separate, unpublished Core pilot see [English](universal.md) or [Türkçe](universal.tr.md). Never apply this branch over a managed installation.
+
 Use a normal account. Review the source and the [security boundaries](../SECURITY.md) first. Work from a verified source tree. Commands below use PowerShell 7 on Windows from the repository root. No package manager, external dependency install, service or elevated rights are needed.
 
 For a release download, compare `Get-FileHash -Algorithm SHA256 caes-1.4.0.zip` with the published digest before extraction. Compare the extracted `full/MANIFEST.json` with its separately listed digest. A locally calculated digest alone does not establish trust.
