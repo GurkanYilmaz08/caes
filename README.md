@@ -8,7 +8,7 @@
 
 **Stable v1.4.0** · [MIT](LICENSE) · [Windows isolated tests](docs/evidence.md) · Hosted CI unverified
 
-[Universal Core v1.5.0-rc.1 pilot](docs/universal.md) · [Client evidence and limits](docs/pilot.md) · No new release.
+[Universal Core v1.5.0-rc.2 pilot](docs/universal.md) · [Targeted checks](docs/corrections.md) · [RC1 baseline](docs/pilot.md) · Unreleased.
 
 CAES is an independent, community-led engineering project for Codex. It is not affiliated with, endorsed by or supported by OpenAI.
 

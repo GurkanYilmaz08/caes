@@ -1,4 +1,4 @@
-# Universal Core pilotu · v1.5.0-rc.1
+# Universal Core pilotu · v1.5.0-rc.2
 
 [English](universal.md) · [Türkçe](universal.tr.md) · [Sonuçlar ve sınırlar](pilot.md)
 
@@ -52,7 +52,11 @@ karşılaştırın. Paylaşılan skills klasörünü silmeyin.
 
 Sabitlenmiş Vercel Skills deneyi doğrulanan yerel CLI ile **yayımlanmış temel commit** üzerinde
 yapıldı. Bu RC GitHub üzerinden kurulmadı. [Deney ayrıntıları](pilot.md#installer).
-Kök dizinde Full şablonları da göründüğünden filtresiz kurulumu kullanmayın.
+[RC2 kontrollerinde](corrections.md) Skills 1.11.0 varsayılan taramada yalnız Core'u buldu.
+Başka araçlar veya açık seçim Full şablonlarını gösterebilir. Sabit commit, açık yol ve
+skill seçimini koruyun. Sürüm ve kanıt testleri için `python -I -B tests/corrections.py` çalıştırın.
+Yönetilen bir profilde ön sürüm güncellemesi her işlemde ayrı onay gerektirir.
+RC1 içinde kurulu eski güncelleyici bu düzeltmeyi kendiliğinden edinmez.
 
 Çevrimdışı depo kontrolleri için Python 3.12+ ile `python -I -B tests/universal.py` ve
 `python -I -B full/Operations/scripts/test_strategy.py` çalıştırın. Testler geçici dosya ve

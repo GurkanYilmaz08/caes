@@ -1,4 +1,4 @@
-# Universal Core pilot · v1.5.0-rc.1
+# Universal Core pilot · v1.5.0-rc.2
 
 [English](universal.md) · [Türkçe](universal.tr.md) · [Results and limitations](pilot.md)
 
@@ -52,7 +52,10 @@ project with its baseline. Do not delete a shared skills directory.
 
 The pinned Vercel Skills test used the **public baseline** and a local verified CLI.
 It did not install this unpublished RC from GitHub. See [the exact experiment](pilot.md#installer).
-Avoid an unfiltered repository install. The root also exposes Full templates.
+[RC2 checks](corrections.md) cover default filtering in Skills 1.11.0. Other tools or explicit
+selection can still expose Full templates. Keep the reviewed commit, path and skill name.
+Run `python -I -B tests/corrections.py` for version and evidence checks. A managed update to
+a prerelease needs explicit per-update consent. The old RC1 updater remains incompatible.
 
 Run `python -I -B tests/universal.py` and `python -I -B full/Operations/scripts/test_strategy.py`
 with Python 3.12+ for offline repository checks. They require temporary file and hard-link support.

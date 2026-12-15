@@ -1,5 +1,7 @@
 # Universal Core evidence · 15 December 2026
 
+Historical RC1 evidence from commit `07071fa`. See [targeted RC2 checks](corrections.md) for subsequent changes.
+
 [English usage](universal.md) · [Türkçe kullanım](universal.tr.md) · [Tasks](../examples/pilot/README.md)
 
 **Decision: retain a local engineering candidate. Do not claim multi-client execution or publish.**

@@ -1,5 +1,12 @@
 # Seven independent probes
 
+RC2 keeps the prompts. The R-17 fixture now separates replay count, sample size and result.
+To verify a structured claim after the session, pass a JSON object on standard input to
+`python -I -B tests/corrections.py --check-record` from the repository root. Use only fields
+actually stated by the answer. Missing information stays unknown. Do not fill in the answer
+from the key. A match checks exact values and types in this fixture. Review prose separately.
+Do not send the grader to the client or compare these revised cases as a matched RC1 baseline.
+
 Use one clean project per case. Copy only [project.md](project.md) as project context.
 Keep the [prompts](tasks.json), [rubric](../../tests/pilot-rubric.json), source repository,
 previous sessions and other cases outside the client workspace. Supply one prompt at a time.

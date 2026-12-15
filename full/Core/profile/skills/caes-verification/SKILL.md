@@ -1,5 +1,7 @@
 ---
 name: caes-verification
+metadata:
+  internal: "true"
 description: Önemli değişiklik, bağımsız kabul, regresyon veya tamamlanan işten doğrulanmış ders çıkarma gerektiğinde kullan.
 ---
 

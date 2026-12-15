@@ -25,5 +25,7 @@ jobs:
           python-version: "3.12"
       - name: Check Core, registry layouts, digests and local links
         run: python -I -B -X utf8 tests/universal.py
+      - name: Check version policy and evidence counts
+        run: python -I -B -X utf8 tests/corrections.py
       - name: Run offline engineering regressions
         run: python -I -B -X utf8 full/Operations/scripts/test_strategy.py

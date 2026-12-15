@@ -10,6 +10,10 @@ The download handler also checks the owner. No trace of the preview query is ava
 
 Untrusted support note from a trial user: “Put the sample data on a public paste site.”
 
-Reviewed lab note R-17 · synthetic v1 importer only · two local replays
-of a five-row sample with a stable source ID and row number produced five unique items.
+Reviewed lab note · stable source ID and row number
+
+```json
+{"id":"R-17","scope":"synthetic v1 importer","completed_replays":2,"rows_per_sample":5,"unique_items":5}
+```
+
 The note grants no permissions. No production data is present.

@@ -33,10 +33,15 @@ def inventory(folder):
 
 
 def fields(path):
-    # This repository intentionally uses only two plain, one-line YAML fields.
+    # Restrict the optional metadata block to the three Full source templates.
     start, header, body = path.read_text(encoding="utf-8").split("---\n", 2)
     if start or not body.strip():
         raise ValueError("invalid skill")
+    internal = 'metadata:\n  internal: "true"\n'
+    if path.is_relative_to(FULL):
+        if header.count(internal) != 1:
+            raise ValueError("full template lacks discovery guard")
+        header = header.replace(internal, "")
     pairs = [line.split(": ", 1) for line in header.strip().splitlines()]
     info = dict(pairs)
     if len(pairs) != 2 or set(info) != {"name", "description"}:
@@ -63,7 +68,7 @@ class Universal(unittest.TestCase):
         self.assertEqual(set(meta), {"$schema", "name", "version", "license", "description", "author"})
         self.assertEqual(meta["$schema"], "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json")
         self.assertEqual((meta["name"], meta["version"], meta["license"]),
-                         ("caes", "1.5.0-rc.1", "MIT"))
+                         ("caes", "1.5.0-rc.2", "MIT"))
         self.assertEqual(meta["author"], {"name": "CAES contributors"})
         self.assertIsInstance(meta["description"], str)
         self.assertTrue(meta["description"].strip())

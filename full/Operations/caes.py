@@ -52,7 +52,7 @@ def health(deep,net):
         'critical_public_feed':{k:len(v) for k,v in sec.get('data',{}).get('critical',{}).items()} if fresh else None,
         'opportunities':st.brief(r,state,pending,get('registry/radar-policy.json'),None,None,cur)['HOLD'],
         'security_cache':'FRESH' if fresh else 'STALE_OR_INCOMPLETE','project_impact':'NOT_ASSESSED',
-        'version':st.VERSION,'release_base':'1.4.0','core':'1.1','python':sys.version.split()[0],
+        'version':(get('operations/receipt.json') or {}).get('version', st.VERSION),'release_base':'1.4.0','core':'1.1','python':sys.version.split()[0],
         'instructions':checks.get('AGENTS.md',False),'skills':sum(ok for k,ok in checks.items() if k.startswith('skills/')),
         'agents':sum(ok for k,ok in checks.items() if k.startswith('agents/')),'pinned':sum(checks.values()),
         'registry':r.cap.audit(inventory),'categories':len(r.cap.CATS),'pending_candidates':list(state.get('queue',{})),
@@ -70,7 +70,7 @@ def health(deep,net):
         out.update(network='reachable' if limits else 'UNKNOWN',api_quota=limits or 'UNKNOWN')
     return out
 def main():
-    p=argparse.ArgumentParser()
+    p=argparse.ArgumentParser(allow_abbrev=False)
     p.add_argument('command',choices='status doctor inventory brief journey product origin radar security candidates review knowledge schedule backup verify restore update uninstall'.split())
     p.add_argument('--topic',choices=r.TOPICS)
     p.add_argument('--public',action='store_true')
@@ -81,7 +81,10 @@ def main():
     p.add_argument('--terms',help='Short reviewed public method words. Offline preview only.')
     p.add_argument('--origin')
     p.add_argument('--routes',nargs='+')
+    p.add_argument('--allow-prerelease',action='store_true',help='Permit this reviewed prerelease update only.')
     a=p.parse_args()
+    if a.allow_prerelease and (a.command!='update' or not a.file):
+        p.error('--allow-prerelease requires update --file')
     if a.terms and a.command!='brief':p.error('--terms requires brief')
     if a.command in ('origin','brief') and (a.public or a.save or a.apply or a.file or a.sha):
         p.error('offline read-only commands')

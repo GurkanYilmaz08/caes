@@ -8,7 +8,7 @@
 
 **Kararlı v1.4.0** · [MIT](LICENSE) · [Yalıtılmış Windows testleri](docs/evidence.md) · GitHub CI sonucu yok
 
-[Universal Core v1.5.0-rc.1 pilotu](docs/universal.tr.md) · [İstemci kanıtları ve sınırlar](docs/pilot.md) · Yeni sürüm yayımlanmadı.
+[Universal Core v1.5.0-rc.2 pilotu](docs/universal.tr.md) · [Hedefli kontroller](docs/corrections.md) · [RC1 ölçümleri](docs/pilot.md) · Yayımlanmadı.
 
 CAES, Codex ile çalışan bağımsız bir açık kaynak mühendislik projesidir. OpenAI ile resmî bir bağı, onayı veya destek ilişkisi yoktur.
 

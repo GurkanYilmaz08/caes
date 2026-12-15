@@ -1,5 +1,7 @@
 ---
 name: caes-research
+metadata:
+  internal: "true"
 description: Ürün fırsatı, önemli teknik karar, yabancı teknoloji ve yetenek açığında kaynak keşfi, karşılaştırma ve seçim. Rutin işlerde kullanma.
 ---
 

@@ -3,6 +3,38 @@ from pathlib import Path
 import base64,datetime,json,hashlib,sys,os,shutil,tomllib,re,tempfile
 def need(v,m):
     if not v:raise ValueError(m)
+# SemVer 2.0.0. Compare digit counts before text to avoid integer size limits.
+_VERSION = re.compile(
+    r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
+    r'(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?'
+    r'(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?'
+)
+
+
+def version_key(value):
+    """Build identifiers never participate in precedence."""
+    match = _VERSION.fullmatch(value) if isinstance(value, str) else None
+    need(match is not None, 'invalid SemVer')
+    major, minor, patch, preview = match.groups()
+    core = tuple((len(n), n) for n in (major, minor, patch))
+    order = []
+    if preview is not None:
+        for part in preview.split('.'):
+            if part.isdigit():
+                need(len(part) == 1 or part[0] != '0', 'leading zero in prerelease')
+                order.append((0, len(part), part))
+            else:
+                order.append((1, part))
+    return core, preview is None, tuple(order)
+
+
+def check_update(current, candidate, allow_prerelease=False):
+    new = version_key(candidate)
+    need(new > version_key(current), 'update requires higher SemVer precedence')
+    need(new[1] or allow_prerelease is True,
+         'prerelease requires explicit --allow-prerelease for this update')
+
+
 def checked(p):
     p=p.absolute()
     need(p.resolve()==p and '..' not in p.parts,'boundary')
@@ -59,6 +91,7 @@ def dest(root,home,k):
 def package(pkg):
     index=obj(pkg/'MANIFEST.json')
     need(index['format']==1,'schema')
+    version_key(index.get('version'))
     data={}
     for k,v in index['files'].items():
         b=raw(child(pkg,k))
@@ -69,7 +102,7 @@ def package(pkg):
             data[key]=b
     return index,data
 def stamp():return datetime.datetime.now().strftime('%Y%m%d%H%M%S%f')
-def install(pkg,home,apply=False,fail=0,upgrade=False):
+def install(pkg,home,apply=False,fail=0,upgrade=False,allow_prerelease=False):
     need(sys.version_info>=(3,12) and shutil.which('codex') and shutil.which('git'),'requires Python 3.12+, Codex CLI and Git')
     import subprocess
     versions={}
@@ -97,7 +130,8 @@ def install(pkg,home,apply=False,fail=0,upgrade=False):
         if prior['version']==ix['version']:
             need(prior['manifest']==sig,'version collision')
             return {'status':'ALREADY_INSTALLED','changes':0}
-        need(upgrade and set(data)==set(prior['files']) and tuple(map(int,ix['version'].split('.')))>tuple(map(int,prior['version'].split('.'))),'review update')
+        need(upgrade and set(data)==set(prior['files']),'review update')
+        check_update(prior['version'], ix['version'], allow_prerelease)
     else:
         need(not upgrade and (not root.exists() or not any(x.is_file() for x in root.rglob('*'))),'nonempty destination')
     pins={}
@@ -165,11 +199,12 @@ def manage(root,cmd,args):
         if p.exists():paths['central/'+n]=p
     need(not (root/'research/radar/busy.lock').exists(),'busy')
     if cmd=='update':
-        if not args.file:return {'status':'preview only','version':'1.4.0','requires':'local verified bundle with --file and --sha'}
+        if not args.file:return {'status':'preview only','version':info['version'] if info else 'UNKNOWN','requires':'local verified bundle with --file and --sha'}
         need(info and H(raw(args.file/'MANIFEST.json'))==args.sha,'managed install and external manifest digest required')
-        return install(args.file,home,args.apply,upgrade=True)
+        return install(args.file,home,args.apply,upgrade=True,allow_prerelease=args.allow_prerelease)
     if cmd=='backup':
         items={k:enc(raw(p)) for k,p in paths.items()}
+        # Recovery schema identifier, independent of package precedence.
         body=J({'version':'1.4.0','files':items})
         directory=home/'caes-local-recovery' if info else root/'backups'
         dst=checked(directory/('managed-'+stamp()+'.json'))
