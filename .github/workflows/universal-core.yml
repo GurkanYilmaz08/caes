@@ -1,15 +1,23 @@
 name: Universal Core offline checks
 
-# Manual only. No pull_request_target, write privileges, secrets or client credentials.
+# Manual on main or the initial opening of the in-repository pilot draft.
 on:
   workflow_dispatch:
+  pull_request:
+    types: [opened]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   offline:
-    if: github.repository == 'GurkanYilmaz08/caes' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'GurkanYilmaz08/caes' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' && github.run_attempt == '1' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/universal-core' && github.event.pull_request.draft == true))
     strategy:
       fail-fast: false
       matrix:
